@@ -179,15 +179,18 @@
       dolu.querySelector('[data-alan="ust"]').textContent = "Uludere'deki depomuzdan" + (v.il !== "Şırnak" ? " · " + v.il : "");
       ["ad", "sure", "km", "yol", "saat", "not"].forEach(function (k) { dolu.querySelector('[data-alan="' + k + '"]').textContent = k === "saat" ? v[k] + "’ye kadar" : v[k]; });
       bos.hidden = true; dolu.hidden = false;
+      paneliGoster();
 
       cancelAnimationFrame(kare);
       teslimat.classList.toggle("yolda", !!v.rota);
-      if (!v.rota) { yol.setAttribute("d", ""); kamyonKoy(depo.e, depo.f, 1); return; }
+      if (!v.rota) { yol.setAttribute("d", ""); kamyonKoy(depo.e, depo.f, 1); ortala(); return; }
       yol.setAttribute("d", v.rota);
       var boy = yol.getTotalLength();
       yol.style.strokeDasharray = boy + " " + boy;
+      var son = yol.getPointAtLength(boy), ilkKonum = kaydir.scrollLeft, sonKonum = hedefKonum(son.x);
+      izle = kaydir.scrollWidth > kaydir.clientWidth;
       var bitir = function () { var s = yol.getPointAtLength(boy), o = yol.getPointAtLength(boy - 2); yol.style.strokeDashoffset = 0; kamyonKoy(s.x, s.y, s.x >= o.x ? 1 : -1); };
-      if (azHareketHarita) { bitir(); return; }
+      if (azHareketHarita) { if (izle) kaydir.scrollLeft = sonKonum; bitir(); return; }
       var sure = Math.min(2600, 700 + boy * 4), bas = null;
       var adim = function (t) {
         if (bas === null) bas = t;
@@ -195,6 +198,7 @@
         var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         var l = boy * e, n = yol.getPointAtLength(l), ileri = yol.getPointAtLength(Math.min(boy, l + 3));
         yol.style.strokeDashoffset = boy - l;
+        if (izle) kaydir.scrollLeft = ilkKonum + (sonKonum - ilkKonum) * e;
         var dxx = ileri.x - n.x;
         kamyonKoy(n.x, n.y, Math.abs(dxx) > 0.3 ? (dxx > 0 ? 1 : -1) : yon);
         if (p < 1) kare = requestAnimationFrame(adim); else bitir();
@@ -209,15 +213,32 @@
     teslimat.addEventListener("keydown", function (e) {
       if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("ilce")) { e.preventDefault(); sec(e.target.getAttribute("data-ilce")); }
     });
-    /* telefonda büyütülmüş haritayı depoya ortala */
-    var kaydir = teslimat.querySelector(".harita-kaydir");
-    var ortala = function () {
-      if (kaydir.scrollWidth <= kaydir.clientWidth) return;
-      var svg = kaydir.querySelector("svg"), vb = svg.viewBox.baseVal;
-      var oran = svg.getBoundingClientRect().width / vb.width;
-      kaydir.scrollLeft = (depo.e - vb.x) * oran - kaydir.clientWidth / 2;
+    /* telefonda harita ekrandan geniştir: açılışta Şırnak'ı ortala, seçimde kamyonu izle */
+    var kaydir = teslimat.querySelector(".harita-kaydir"), svg = kaydir.querySelector("svg");
+    var izle = false, genislik = kaydir.clientWidth;
+    var olcek = function () { return svg.getBoundingClientRect().width / svg.viewBox.baseVal.width; };
+    var konum = function (x) { return (x - svg.viewBox.baseVal.x) * olcek() - kaydir.clientWidth / 2; };
+    var hedefKonum = function (x) {
+      /* depo ile hedef birlikte sığıyorsa ikisinin ortası, sığmıyorsa hedef */
+      var sigar = Math.abs(x - depo.e) * olcek() < kaydir.clientWidth - 110;
+      return Math.max(0, Math.min(kaydir.scrollWidth - kaydir.clientWidth, konum(sigar ? (x + depo.e) / 2 : x)));
     };
-    ortala(); addEventListener("resize", ortala);
+    var ortala = function () {
+      var sol = Infinity, sag = -Infinity;
+      [].forEach.call(svg.querySelectorAll(".ilce.il-sirnak"), function (o) { var b = o.getBBox(); sol = Math.min(sol, b.x); sag = Math.max(sag, b.x + b.width); });
+      kaydir.scrollLeft = konum((sol + sag) / 2);
+    };
+    var paneliGoster = function () {
+      var panel = teslimat.querySelector(".teslimat-panel"), ust = panel.getBoundingClientRect().top;
+      if (matchMedia("(max-width: 1080px)").matches && ust < 0) scrollBy({ top: ust - 12, behavior: azHareketHarita ? "auto" : "smooth" });
+    };
+    ["touchstart", "pointerdown", "wheel"].forEach(function (o) { kaydir.addEventListener(o, function () { izle = false; }, { passive: true }); });
+    ortala();
+    /* adres çubuğu açılıp kapanınca da resize gelir; yalnızca genişlik değişirse ortala */
+    addEventListener("resize", function () {
+      if (kaydir.clientWidth === genislik) return;
+      genislik = kaydir.clientWidth; izle = false; ortala();
+    });
     [].forEach.call(teslimat.querySelectorAll(".ilce"), function (o) {
       var id = o.getAttribute("data-ilce");
       o.addEventListener("mouseenter", function () { etiket(id, "goster", true); });

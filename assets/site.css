@@ -310,7 +310,22 @@ h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600
   .serit-ic { grid-template-columns: 1fr 1fr; }
   .serit-oge:nth-child(3) { border-left: 0; padding-left: 0; }
   .serit-oge:nth-child(n+3) { border-top: 1px solid var(--bej-cizgi); }
-  .teslimat-ic { grid-template-columns: 1fr; }
+  /* tek sütunda sonuç haritanın üstünde durur; iki hali aynı yeri kaplar, harita zıplamaz */
+  .teslimat-ic { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .teslimat-panel { order: -1; display: grid; padding: 18px 20px; }
+  .panel-bos, .panel-dolu { grid-area: 1 / 1; }
+  .panel-bos[hidden], .panel-dolu[hidden] { display: block !important; visibility: hidden; }
+  .panel-ad { font-size: 26px; margin: 0 0 8px; }
+  .panel-bos p { max-width: none; }
+  .panel-dolu [data-alan]:empty::before { content: "\00a0"; }
+  .panel-sure { padding: 0 0 12px; border-top: 0; }
+  .panel-sure strong { font-size: 22px; }
+  .panel-liste { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; padding-top: 10px; }
+  .panel-liste div { display: block; padding: 0; border: 0; }
+  .panel-liste dt { font-size: 12px; }
+  .panel-liste dd { text-align: left; }
+  .panel-not { display: none; }
+  .panel-dip { padding-top: 12px; }
   .bant-ic { grid-template-columns: 1fr; }
   .alt-ust { grid-template-columns: 1fr 1fr; }
 }
@@ -322,16 +337,20 @@ h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600
 @media (max-width: 640px) {
   .harita-kaydir { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   .harita-kaydir::-webkit-scrollbar { display: none; }
-  .harita-kaydir .harita { width: 210%; max-width: none; }
-  .ilce-yazi { font-size: 13px; stroke-width: 3.5px; }
+  .harita-kaydir { -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px calc(100% - 20px), transparent); mask-image: linear-gradient(90deg, transparent, #000 20px calc(100% - 20px), transparent); }
+  .harita-kaydir .harita { width: 195%; max-width: none; }
+  .ilce-yazi { font-size: 14px; stroke-width: 3.5px; }
   .il-yazi { font-size: 17px; }
   .ilce-yazi.secili { transform: translateY(-24px); stroke-width: 4px; }
   .ilce-yazi[data-ilce="sirnak-uludere"] { transform: translateY(6px); }
+  .ilce-yazi.secili[data-ilce="sirnak-cizre"] { transform: translateY(26px); } /* yukarıda Güçlükonak yazısına değiyor */
   .sehir-nokta { r: 4px; }
   .serit-ic { grid-template-columns: 1fr; }
   .serit-oge { padding: 18px 0; }
   .serit-oge + .serit-oge { border-left: 0; border-top: 1px solid var(--bej-cizgi); }
-  .harita-kutu { padding: 4px; margin-inline: calc(var(--kenar) * -0.5); }
+  .harita-kutu { padding: 4px; margin-inline: 0; }
+  .harita-kaynak { padding: 0 8px 4px; }
+  .adim-foto { aspect-ratio: 16 / 9; }
   .alt-ust { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -426,7 +445,9 @@ body.liste-acik { overflow: hidden; }
   .sekmeler { grid-column: 1; gap: 14px; }
   .sekme { font-size: 13.5px; }
   .sekme span { display: none; }
-  .ara { grid-column: 2; }
+  .ara { grid-column: 2; position: static; }
+  .ara.acik input { width: calc(100% - 50px); }
+  .katalog-ust:has(.ara.acik) .sekmeler { visibility: hidden; }
   .urun-gorsel { padding: 12px; }
   .urun-bilgi { padding: 12px 12px 0; }
   .urun h3 { font-size: 15px; }
@@ -634,4 +655,15 @@ a.kanal:hover { background: var(--bej-koyu); }
   .sayfa-bas.banner { min-height: 0; }
   .sayfa-bas.banner::after { background: linear-gradient(0deg, rgba(104, 76, 44, .95) 0%, rgba(104, 76, 44, .8) 55%, rgba(104, 76, 44, .35) 100%); }
   .sayfa-bas.banner .sayfa-bas-ic { padding-top: 140px; }
+}
+
+/* Telefon: iOS 16px altındaki alanlara dokununca sayfayı yakınlaştırır; alt bilgi bağlantıları parmağa göre */
+@media (max-width: 860px) {
+  .hizli-teklif input, .ara input, .liste-form input, .alan input, .alan textarea { font-size: 16px; }
+  .alt-bilgi ul { gap: 0; }
+  .alt-bilgi li { padding: 4px 0; }
+  .alt-bilgi li a { display: inline-block; padding: 8px 0; margin: -4px 0; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .yol-kamyon { left: calc(100% - 78px); }
 }
