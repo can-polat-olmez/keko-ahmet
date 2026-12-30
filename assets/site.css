@@ -198,13 +198,13 @@ h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600
 .teslimat-ic { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
 .harita-kutu { display: flex; flex-direction: column; justify-content: center; background: var(--bej-acik); border-radius: 6px; padding: clamp(8px, 1.5vw, 16px); }
 .harita { display: block; width: 100%; height: auto; font-family: inherit; overflow: visible; }
-.ilce { fill: #ede4d2; stroke: #f8f3ea; stroke-width: 1; stroke-linejoin: round; cursor: pointer; transition: fill .15s; outline: none; }
+.ilce { fill: #ede4d2; stroke: #f8f3ea; stroke-width: calc(1px * var(--kucul, 1)); stroke-linejoin: round; cursor: pointer; transition: fill .15s; outline: none; }
 .ilce.il-mardin { fill: #ece1cb; }
 .ilce.il-batman { fill: #e9ddc5; }
 .ilce.il-siirt { fill: #eee5d3; }
 .ilce.il-van { fill: #ebe0ca; }
 .ilce.il-hakkari { fill: #e9dcc2; }
-.ilce.il-sirnak { fill: #dfcdab; stroke-width: 1.4; }
+.ilce.il-sirnak { fill: #dfcdab; stroke-width: calc(1.4px * var(--kucul, 1)); }
 .ilce.il-sirnak:nth-child(2n) { fill: #d9c5a0; }
 .ilce.depo-ilce { fill: #c9ad7f; }
 .ilce:hover, .ilce:focus-visible, .ilce.il-sirnak:hover { fill: #d4bd94; }
@@ -214,16 +214,17 @@ h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600
 .gol { fill: #d5dcd6; stroke: #f8f3ea; stroke-width: 1.4; pointer-events: none; }
 .gol-yazi { font-size: 13px; font-style: italic; font-weight: 500; fill: #7f8c86; pointer-events: none; }
 .il-yazi.gizle { opacity: 0; }
-.il-sinir path { fill: none; stroke: #f8f3ea; stroke-width: 2.6; stroke-linejoin: round; pointer-events: none; }
-.il-sinir .sinir-sirnak { stroke: #9a7a4c; stroke-width: 1.8; }
-.guzergah { fill: none; stroke: var(--turuncu); stroke-width: 3; stroke-linecap: round; pointer-events: none; }
-.sehir-nokta { fill: var(--kahve); stroke: #f6f0e4; stroke-width: 1.2; pointer-events: none; r: 3.2px; }
+.il-sinir path { fill: none; stroke: #f8f3ea; stroke-width: calc(2.6px * var(--kucul, 1)); stroke-linejoin: round; pointer-events: none; }
+.il-sinir .sinir-sirnak { stroke: #9a7a4c; stroke-width: calc(1.8px * var(--kucul, 1)); }
+.guzergah { fill: none; stroke: var(--turuncu); stroke-width: calc(3px * var(--kucul, 1)); stroke-linecap: round; pointer-events: none; }
+.sehir-nokta { fill: var(--kahve); stroke: #f6f0e4; stroke-width: calc(1.2px * var(--kucul, 1)); pointer-events: none; r: calc(3.2px * var(--kucul, 1)); }
 .sehir-nokta.secili { fill: var(--turuncu); }
 .il-yazi { font-size: 17px; font-weight: 700; fill: #9d8f7f; letter-spacing: .02em; pointer-events: none; }
-.ilce-yazi { font-size: 13.5px; font-weight: 600; fill: var(--kahve); pointer-events: none; paint-order: stroke; stroke: rgba(246, 240, 228, .8); stroke-width: 3px; stroke-linejoin: round; opacity: 0; }
+.ilce-yazi { font-size: calc(13.5px * var(--kucul, 1)); font-weight: 600; fill: var(--kahve); pointer-events: none; paint-order: stroke; stroke: rgba(246, 240, 228, .8); stroke-width: calc(3px * var(--kucul, 1)); stroke-linejoin: round; opacity: 0; }
 .ilce-yazi.sabit, .ilce-yazi.goster { opacity: 1; }
-.ilce-yazi.secili { opacity: 1; fill: var(--turuncu); stroke: #f6f0e4; stroke-width: 4px; transform: translateY(-22px); transform-box: fill-box; }
+.ilce-yazi.secili { opacity: 1; fill: var(--turuncu); stroke: #f6f0e4; stroke-width: calc(4px * var(--kucul, 1)); transform: translateY(calc(-22px * var(--kucul, 1))); transform-box: fill-box; }
 .depo-isaret { pointer-events: none; }
+.depo-isaret > * { transform: scale(var(--kucul, 1)); }
 .depo-isaret circle { fill: var(--turuncu); stroke: var(--bej-acik); stroke-width: 3; }
 .depo-isaret path { fill: #fffcf6; }
 .harita-kaynak { margin-top: 8px; font-size: 11px; color: var(--gri-acik); text-align: right; }
@@ -252,7 +253,13 @@ h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600
 .panel-liste dd { margin: 0; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
 .panel-not { margin-top: 16px; font-size: 14px; color: var(--gri); }
 .panel-bos[hidden], .panel-dolu[hidden] { display: none !important; }
-.harita-kaydir { width: 100%; }
+.harita-kaydir { width: 100%; touch-action: pan-x pan-y; }
+/* iki parmakla yakınlaştırılınca (site.js) */
+.harita-kaydir.zumlu { display: flex; overflow: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.harita-kaydir.zumlu::-webkit-scrollbar { display: none; }
+.harita-kaydir.zumlu .harita { flex: none; margin: auto; width: calc(100% * var(--zum, 1)); max-width: none; transform-origin: 0 0; }
+.yakin .ilce-yazi { opacity: 1; }
+.yakin .il-yazi { opacity: 0; }
 .panel-dip { margin-top: auto; padding-top: 20px; font-size: 13px; color: var(--gri-acik); }
 
 /* Sevkiyat bandı */
@@ -338,13 +345,13 @@ h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600
   .harita-kaydir { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   .harita-kaydir::-webkit-scrollbar { display: none; }
   .harita-kaydir { -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px calc(100% - 20px), transparent); mask-image: linear-gradient(90deg, transparent, #000 20px calc(100% - 20px), transparent); }
-  .harita-kaydir .harita { width: 195%; max-width: none; }
-  .ilce-yazi { font-size: 14px; stroke-width: 3.5px; }
+  .harita-kaydir .harita, .harita-kaydir.zumlu .harita { width: calc(195% * var(--zum, 1)); max-width: none; }
+  .ilce-yazi { font-size: calc(14px * var(--kucul, 1)); stroke-width: calc(3.5px * var(--kucul, 1)); }
   .il-yazi { font-size: 17px; }
-  .ilce-yazi.secili { transform: translateY(-24px); stroke-width: 4px; }
-  .ilce-yazi[data-ilce="sirnak-uludere"] { transform: translateY(6px); }
-  .ilce-yazi.secili[data-ilce="sirnak-cizre"] { transform: translateY(26px); } /* yukarıda Güçlükonak yazısına değiyor */
-  .sehir-nokta { r: 4px; }
+  .ilce-yazi.secili { transform: translateY(calc(-24px * var(--kucul, 1))); stroke-width: calc(4px * var(--kucul, 1)); }
+  .ilce-yazi[data-ilce="sirnak-uludere"] { transform: translateY(calc(6px * var(--kucul, 1))); }
+  .ilce-yazi.secili[data-ilce="sirnak-cizre"] { transform: translateY(calc(26px * var(--kucul, 1))); } /* yukarıda Güçlükonak yazısına değiyor */
+  .sehir-nokta { r: calc(4px * var(--kucul, 1)); }
   .serit-ic { grid-template-columns: 1fr; }
   .serit-oge { padding: 18px 0; }
   .serit-oge + .serit-oge { border-left: 0; border-top: 1px solid var(--bej-cizgi); }

@@ -161,10 +161,11 @@
     var depo = teslimat.querySelector(".depo-isaret").transform.baseVal.consolidate().matrix;
     var bos = teslimat.querySelector(".panel-bos"), dolu = teslimat.querySelector(".panel-dolu");
     var azHareketHarita = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var yon = 1, kare = 0;
+    var yon = 1, kare = 0, zum = 1, kamyonYeri = [depo.e, depo.f];
     var kamyonKoy = function (x, y, y2) {
       if (y2 !== undefined) yon = y2;
-      kamyon.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")");
+      kamyonYeri = [x, y];
+      kamyon.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + (1 / Math.max(1, zum)).toFixed(3) + ")");
       govde.setAttribute("transform", yon < 0 ? "scale(-1 1)" : "");
     };
     var etiket = function (id, sinif, acik) {
@@ -183,14 +184,14 @@
 
       cancelAnimationFrame(kare);
       teslimat.classList.toggle("yolda", !!v.rota);
-      if (!v.rota) { yol.setAttribute("d", ""); kamyonKoy(depo.e, depo.f, 1); ortala(); return; }
+      if (!v.rota) { yol.setAttribute("d", ""); kamyonKoy(depo.e, depo.f, 1); if (zum === 1) ortala(); else kaydirKoy(hedefKonum(depo.e, depo.f)); return; }
       yol.setAttribute("d", v.rota);
       var boy = yol.getTotalLength();
       yol.style.strokeDasharray = boy + " " + boy;
-      var son = yol.getPointAtLength(boy), ilkKonum = kaydir.scrollLeft, sonKonum = hedefKonum(son.x);
-      izle = kaydir.scrollWidth > kaydir.clientWidth;
+      var son = yol.getPointAtLength(boy), ilkKonum = [kaydir.scrollLeft, kaydir.scrollTop], sonKonum = hedefKonum(son.x, son.y);
+      izle = kaydir.scrollWidth > kaydir.clientWidth || kaydir.scrollHeight > kaydir.clientHeight;
       var bitir = function () { var s = yol.getPointAtLength(boy), o = yol.getPointAtLength(boy - 2); yol.style.strokeDashoffset = 0; kamyonKoy(s.x, s.y, s.x >= o.x ? 1 : -1); };
-      if (azHareketHarita) { if (izle) kaydir.scrollLeft = sonKonum; bitir(); return; }
+      if (azHareketHarita) { if (izle) kaydirKoy(sonKonum); bitir(); return; }
       var sure = Math.min(2600, 700 + boy * 4), bas = null;
       var adim = function (t) {
         if (bas === null) bas = t;
@@ -198,7 +199,7 @@
         var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         var l = boy * e, n = yol.getPointAtLength(l), ileri = yol.getPointAtLength(Math.min(boy, l + 3));
         yol.style.strokeDashoffset = boy - l;
-        if (izle) kaydir.scrollLeft = ilkKonum + (sonKonum - ilkKonum) * e;
+        if (izle) kaydirKoy([ilkKonum[0] + (sonKonum[0] - ilkKonum[0]) * e, ilkKonum[1] + (sonKonum[1] - ilkKonum[1]) * e]);
         var dxx = ileri.x - n.x;
         kamyonKoy(n.x, n.y, Math.abs(dxx) > 0.3 ? (dxx > 0 ? 1 : -1) : yon);
         if (p < 1) kare = requestAnimationFrame(adim); else bitir();
@@ -218,10 +219,13 @@
     var izle = false, genislik = kaydir.clientWidth;
     var olcek = function () { return svg.getBoundingClientRect().width / svg.viewBox.baseVal.width; };
     var konum = function (x) { return (x - svg.viewBox.baseVal.x) * olcek() - kaydir.clientWidth / 2; };
-    var hedefKonum = function (x) {
+    var kaydirKoy = function (k) { kaydir.scrollLeft = k[0]; kaydir.scrollTop = k[1]; };
+    var hedefKonum = function (x, y) {
       /* depo ile hedef birlikte sığıyorsa ikisinin ortası, sığmıyorsa hedef */
-      var sigar = Math.abs(x - depo.e) * olcek() < kaydir.clientWidth - 110;
-      return Math.max(0, Math.min(kaydir.scrollWidth - kaydir.clientWidth, konum(sigar ? (x + depo.e) / 2 : x)));
+      var o = olcek(), sigar = Math.abs(x - depo.e) * o < kaydir.clientWidth - 110 && Math.abs(y - depo.f) * o < kaydir.clientHeight - 90;
+      if (sigar) { x = (x + depo.e) / 2; y = (y + depo.f) / 2; }
+      return [Math.max(0, Math.min(kaydir.scrollWidth - kaydir.clientWidth, konum(x))),
+        Math.max(0, Math.min(kaydir.scrollHeight - kaydir.clientHeight, (y - svg.viewBox.baseVal.y) * o - kaydir.clientHeight / 2))];
     };
     var ortala = function () {
       var sol = Infinity, sag = -Infinity;
@@ -237,8 +241,52 @@
     /* adres çubuğu açılıp kapanınca da resize gelir; yalnızca genişlik değişirse ortala */
     addEventListener("resize", function () {
       if (kaydir.clientWidth === genislik) return;
-      genislik = kaydir.clientWidth; izle = false; ortala();
+      genislik = kaydir.clientWidth; izle = false; tut = null;
+      kaydir.classList.remove("zumlu"); kaydir.style.height = ""; svg.style.transform = "";
+      zumKoy(1); ortala();
     });
+
+    /* iki parmakla yakınlaştırma: hareket sırasında yalnızca transform, parmak kalkınca gerçek boyut */
+    var EN_COK = 4, tut = null;
+    var zumKoy = function (z) {
+      zum = z;
+      teslimat.style.setProperty("--zum", z);
+      teslimat.style.setProperty("--kucul", 1 / Math.max(1, z));
+      teslimat.classList.toggle("yakin", z >= 1.8);
+      kamyonKoy(kamyonYeri[0], kamyonYeri[1]);
+    };
+    var parmak = function (e) {
+      var a = e.touches[0], b = e.touches[1], k = kaydir.getBoundingClientRect();
+      return { x: (a.clientX + b.clientX) / 2 - k.left, y: (a.clientY + b.clientY) / 2 - k.top, ara: Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)) };
+    };
+    /* bir eksende: içerik kutudan küçükse ortala, büyükse kenarı boş bırakma */
+    var sinirla = function (konum, icerik, kutu) { return icerik <= kutu ? (kutu - icerik) / 2 : Math.min(0, Math.max(kutu - icerik, konum)); };
+    kaydir.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 2) return;
+      e.preventDefault();
+      if (!kaydir.classList.contains("zumlu")) { kaydir.style.height = kaydir.clientHeight + "px"; kaydir.classList.add("zumlu"); }
+      var p = parmak(e), k = kaydir.getBoundingClientRect(), s = svg.getBoundingClientRect();
+      tut = { ara: p.ara, zum: zum, en: s.width, boy: s.height, x: (p.x - (s.left - k.left)) / s.width, y: (p.y - (s.top - k.top)) / s.height, oran: 1, sol: s.left - k.left, ust: s.top - k.top,
+        ilkSol: s.left - k.left + kaydir.scrollLeft, ilkUst: s.top - k.top + kaydir.scrollTop };
+    }, { passive: false });
+    kaydir.addEventListener("touchmove", function (e) {
+      if (!tut || e.touches.length !== 2) return;
+      if (e.cancelable) e.preventDefault();
+      var p = parmak(e), enAz = Math.min(1, kaydir.clientWidth / (tut.en / tut.zum));
+      tut.oran = Math.max(enAz, Math.min(EN_COK, tut.zum * p.ara / tut.ara)) / tut.zum;
+      tut.sol = sinirla(p.x - tut.x * tut.en * tut.oran, tut.en * tut.oran, kaydir.clientWidth);
+      tut.ust = sinirla(p.y - tut.y * tut.boy * tut.oran, tut.boy * tut.oran, kaydir.clientHeight);
+      svg.style.transform = "translate(" + (tut.sol - tut.ilkSol + kaydir.scrollLeft) + "px," + (tut.ust - tut.ilkUst + kaydir.scrollTop) + "px) scale(" + tut.oran + ")";
+    }, { passive: false });
+    var birak = function (e) {
+      if (!tut || e.touches.length > 1) return;
+      var t = tut; tut = null;
+      svg.style.transform = "";
+      zumKoy(t.zum * t.oran);
+      kaydirKoy([-t.sol, -t.ust]);
+    };
+    kaydir.addEventListener("touchend", birak); kaydir.addEventListener("touchcancel", birak);
+    kaydir.addEventListener("gesturestart", function (e) { e.preventDefault(); });
     [].forEach.call(teslimat.querySelectorAll(".ilce"), function (o) {
       var id = o.getAttribute("data-ilce");
       o.addEventListener("mouseenter", function () { etiket(id, "goster", true); });
