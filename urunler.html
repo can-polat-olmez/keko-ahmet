@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ürünler · KEKO Ahmet İnşaat Malzemeleri</title>
+<meta name="description" content="Çimento, inşaat demiri, boya, el aletleri ve ekipman. Listenizi oluşturun, aynı gün net fiyat alın.">
+<meta name="theme-color" content="#e9ddc6">
+<link rel="icon" type="image/png" href="assets/logo-64.png">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="ust">
+  <div class="kap ust-ic">
+    <a class="marka" href="index.html" aria-label="KEKO Ahmet ana sayfa">
+      <img src="assets/logo-192.png" alt="" width="40" height="40">
+      <span>KEKO Ahmet<small>İnşaat Malzemeleri</small></span>
+    </a>
+    <nav class="menu" aria-label="Ana menü">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="urunler.html" aria-current="page">Ürünler</a>
+      <a href="hakkimizda.html">Hakkımızda</a>
+      <a href="iletisim.html">İletişim</a>
+    </nav>
+    <div class="ust-sag">
+      <a class="ust-tel" href="tel:+904865550123">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        0486 555 01 23
+      </a>
+      <a class="ust-btn" href="iletisim.html#form">Teklif al</a>
+    </div>
+    <button class="menu-ac" type="button" aria-label="Menü" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="sayfa-bas banner">
+    <img class="banner-foto" src="assets/foto/depo-ic.webp" alt="Depomuzdaki raflar ve paletler" width="1600" height="900" fetchpriority="high">
+    <div class="kap sayfa-bas-ic">
+      <span class="etiket">Ürünler</span>
+      <h1>Şantiyenin ihtiyacı, <em>tek listede</em></h1>
+      <p>İhtiyacınız olan ürünleri listenize ekleyin, adetleri girin ve gönderin. Satış ekibimiz aynı gün net fiyatla dönsün.</p>
+    </div>
+  </section>
+
+  <section class="katalog">
+    <div class="kap">
+      <div class="katalog-ust">
+        <div class="sekmeler" role="group" aria-label="Kategori">
+        <button type="button" class="sekme" data-kat="hepsi" aria-pressed="true">Tümü <span>12</span></button>
+        <button type="button" class="sekme" data-kat="yapi" aria-pressed="false">Yapı malzemesi <span>3</span></button>
+        <button type="button" class="sekme" data-kat="alet" aria-pressed="false">El aletleri <span>7</span></button>
+        <button type="button" class="sekme" data-kat="ekipman" aria-pressed="false">Ekipman <span>2</span></button>
+        </div>
+        <div class="ara">
+          <input type="search" placeholder="Ürün ara" aria-label="Ürün ara" autocomplete="off" tabindex="-1">
+          <button type="button" class="ara-ac" aria-label="Ürün ara" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></button>
+        </div>
+      </div>
+      <ul class="urun-izgara">
+      <li class="urun" data-id="portland-cimento" data-kat="yapi" data-ad="Portland Çimento" data-fiyat="285" data-birim="torba">
+        <div class="urun-gorsel"><img src="assets/urun/portland-cimento.webp" alt="Portland Çimento" width="800" height="800" loading="lazy"></div>
+        <div class="urun-bilgi">
+          <span class="urun-kat">Yapı malzemesi</span>
+          <h3>Portland Çimento</h3>
+          <p>CEM I 42,5 R · 50 kg torba</p>
+        </div>
+        <div class="urun-alt">
+          <span class="urun-fiyat"><b>₺285</b> / torba</span>
+          <button class="ekle" type="button">Listeye ekle</button>
+        </div>
+      </li>
+      <li class="urun" data-id="insaat-demiri" data-kat="yapi" data-ad="İnşaat Demiri Ø12" data-fiyat="310" data-birim="çubuk">
+        <div class="urun-gorsel"><img src="assets/urun/insaat-demiri.webp" alt="İnşaat Demiri Ø12" width="800" height="800" loading="lazy"></div>
+        <div class="urun-bilgi">
+          <span class="urun-kat">Yapı malzemesi</span>
+          <h3>İnşaat Demiri Ø12</h3>
+          <p>B500C nervürlü · 12 m çubuk</p>
+        </div>
+        <div class="urun-alt">
+          <span class="urun-fiyat"><b>₺310</b> / çubuk</span>
+          <button class="ekle" type="button">Listeye ekle</button>
+        </div>
+      </li>
+      <li class="urun" data-id="ic-cephe-boyasi" data-kat="yapi" data-ad="İç Cephe Boyası" data-fiyat="1450" data-birim="kova">
+        <div class="urun-gorsel"><img src="assets/urun/ic-cephe-boyasi.webp" alt="İç Cephe Boyası" width="800" height="800" loading="lazy"></div>
+        <div class="urun-bilgi">
+          <span class="urun-kat">Yapı malzemesi</span>
+          <h3>İç Cephe Boyası</h3>
+          <p>Mat, silikonlu · 15 L kova</p>
+        </div>
+        <div class="urun-alt">
+          <span class="urun-fiyat"><b>₺1.450</b> / kova</span>
+          <button class="ekle" type="button">Listeye ekle</button>
+        </div>
+      </li>
+      <li class="urun" data-id="el-arabasi" data-kat="ekipman" data-ad="El Arabası" data-fiyat="2350" data-birim="adet">
+        <div class="urun-gorsel"><img src="assets/urun/el-arabasi.webp" alt="El Arabası" width="800" height="800" loading="lazy"></div>
+        <div class="urun-bilgi">
+          <span class="urun-kat">Ekipman</span>
+          <h3>El Arabası</h3>
+          <p>90 L galvaniz kasa · şişme teker</p>
+        </div>
+        <div class="urun-alt">
+          <span class="urun-fiyat"><b>₺2.350</b> / adet</span>
+          <button class="ekle" type="button">Listeye ekle</button>
+        </div>
+      </li>
+      <li class="urun" data-id="aluminyum-merdiven" data-kat="ekipman" data-ad="Alüminyum Merdiven" data-fiyat="1890" data-birim="adet">
+        <div class="urun-gorsel"><img src="assets/urun/aluminyum-merdiven.webp" alt="Alüminyum Merdiven" width="800" height="800" loading="lazy"></div>
+        <div class="urun-bilgi">
+          <span class="urun-kat">Ekipman</span>
+          <h3>Alüminyum Merdiven</h3>
+          <p>5 basamak · 150 kg taşır</p>
+        </div>
+        <div class="urun-alt">
+          <span class="urun-fiyat"><b>₺1.890</b> / adet</span>
+          <button class="ekle" type="button">Listeye ekle</button>
+        </div>
+      </li>
+      <li class="urun" data-id="demir-makasi" data-kat="alet" data-ad="Demir Makası" data-fiyat="890" data-birim="adet">
+        <div class="urun-gorsel"><img src="assets/urun/demir-makasi.webp" alt="Demir Makası" width="800" height="800" loading="lazy"></div>
+        <div class="urun-bilgi">
+          <span class="urun-kat">El aletleri</span>
+          <h3>Demir Makası</h3>
+          <p>24 inç · Ø10 demire kadar keser</p>
+        </div>
+        <div class="urun-alt">
+          <span class="urun-fiyat"><b>₺890</b> / adet</span>
+          <button class="ekle" type="button">Listeye ekle</button>
+        </div>
+      </li>
+      <li class="urun" data-id="celik-cekic" data-kat="alet" data-ad="Çelik Çekiç" data-fiyat="340" data-birim="adet">
+        <div class="urun-gorsel"><img src="assets/urun/celik-cekic.webp" alt="Çelik Çekiç" width="800" height="800" loading="lazy"></div>
+        <div class="urun-bilgi">
+          <span class="urun-kat">El aletleri</span>
+          <h3>Çelik Çekiç</h3>
+          <p>500 g · kaymaz sap</p>
+        </div>
+        <div class="urun-alt">
+          <span class="urun-fiyat"><b>₺340</b> / adet</span>
+          <button class="ekle" type="button">Listeye ekle</button>
+        </div>
+      </li>
+      <li class="urun" data-id="kazma" data-kat="alet" data-ad="Kazma" data-fiyat="520" data-birim="adet">
+        <div class="urun-gorsel"><img src="assets/urun/kazma.webp" alt="Kazma" width="800" height="800" loading="lazy"></div>
+        <div class="urun-bilgi">
+          <span class="urun-kat">El aletleri</span>
+          <h3>Kazma</h3>
+          <p>2,5 kg · gürgen sap</p>
+        </div>
+        <div class="urun-alt">
+          <span class="urun-fiyat"><b>₺520</b> / adet</span>
+          <button class="ekle" type="button">Listeye ekle</button>
+        </div>
+      </li>
+      <li class="urun" data-id="kurek" data-kat="alet" data-ad="Kürek" data-fiyat="410" data-birim="adet">
+        <div class="urun-gorsel"><img src="assets/urun/kurek.webp" alt="Kürek" width="800" height="800" loading="lazy"></div>
+        <div class="urun-bilgi">
+          <span class="urun-kat">El aletleri</span>
+          <h3>Kürek</h3>
+          <p>Sivri uç · D tutamak</p>
+        </div>
+        <div class="urun-alt">
+          <span class="urun-fiyat"><b>₺410</b> / adet</span>
+          <button class="ekle" type="button">Listeye ekle</button>
+        </div>
+      </li>
+      <li class="urun" data-id="mala" data-kat="alet" data-ad="Sıva Malası" data-fiyat="185" data-birim="adet">
+        <div class="urun-gorsel"><img src="assets/urun/mala.webp" alt="Sıva Malası" width="800" height="800" loading="lazy"></div>
+        <div class="urun-bilgi">
+          <span class="urun-kat">El aletleri</span>
+          <h3>Sıva Malası</h3>
+          <p>Paslanmaz çelik · 280 mm</p>
+        </div>
+        <div class="urun-alt">
+          <span class="urun-fiyat"><b>₺185</b> / adet</span>
+          <button class="ekle" type="button">Listeye ekle</button>
+        </div>
+      </li>
+      <li class="urun" data-id="pense-seti" data-kat="alet" data-ad="Pense Seti" data-fiyat="760" data-birim="set">
+        <div class="urun-gorsel"><img src="assets/urun/pense-seti.webp" alt="Pense Seti" width="800" height="800" loading="lazy"></div>
+        <div class="urun-bilgi">
+          <span class="urun-kat">El aletleri</span>
+          <h3>Pense Seti</h3>
+          <p>4 parça · yalıtımlı sap</p>
+        </div>
+        <div class="urun-alt">
+          <span class="urun-fiyat"><b>₺760</b> / set</span>
+          <button class="ekle" type="button">Listeye ekle</button>
+        </div>
+      </li>
+      <li class="urun" data-id="serit-metre" data-kat="alet" data-ad="Şerit Metre" data-fiyat="230" data-birim="adet">
+        <div class="urun-gorsel"><img src="assets/urun/serit-metre.webp" alt="Şerit Metre" width="800" height="800" loading="lazy"></div>
+        <div class="urun-bilgi">
+          <span class="urun-kat">El aletleri</span>
+          <h3>Şerit Metre</h3>
+          <p>8 m · mıknatıslı uç</p>
+        </div>
+        <div class="urun-alt">
+          <span class="urun-fiyat"><b>₺230</b> / adet</span>
+          <button class="ekle" type="button">Listeye ekle</button>
+        </div>
+      </li>
+      </ul>
+      <p class="sonuc-yok" hidden>Aradığınız ürünü bulamadık. <a href="tel:+904865550123">0486 555 01 23</a>’ü arayın, stokta olmayanı da getirelim.</p>
+      <p class="katalog-not">Fiyatlar KDV dahil liste fiyatıdır. Büyük miktarlarda teklifimiz listeden düşük olur.</p>
+    </div>
+  </section>
+</main>
+
+<div class="liste-cubuk" hidden>
+  <div class="kap liste-cubuk-ic">
+    <span><b data-liste="adet">0</b> ürün listenizde · <span data-liste="toplam"></span></span>
+    <button type="button" class="btn liste-ac">Listeyi gör</button>
+  </div>
+</div>
+
+<div class="liste-perde" hidden></div>
+<aside class="liste" role="dialog" aria-modal="true" aria-labelledby="liste-baslik" hidden>
+  <div class="liste-bas">
+    <h2 id="liste-baslik">Teklif listeniz</h2>
+    <button type="button" class="liste-kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <ul class="liste-kalemler"></ul>
+  <div class="liste-dip">
+    <div class="liste-toplam"><span>Liste fiyatıyla toplam</span><b data-liste="toplam"></b></div>
+    <form class="liste-form">
+      <label for="liste-tel">Size nereden ulaşalım?</label>
+      <input id="liste-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Telefon numaranız" required>
+      <button class="btn" type="submit">Net fiyat iste</button>
+    </form>
+    <p class="liste-tamam" hidden>Listeniz bize ulaştı. Satış ekibimiz iş saatleri içinde sizi arayacak.</p>
+  </div>
+</aside>
+
+<footer class="alt-bilgi">
+  <div class="kap">
+    <div class="alt-ust">
+      <div>
+        <a class="marka" href="index.html"><img src="assets/logo-64.png" alt="" width="40" height="40"><span>KEKO Ahmet<small>İnşaat Malzemeleri</small></span></a>
+        <p class="alt-not">Temelden çatıya, şantiyenin ihtiyacı olan her şey tek adreste.</p>
+      </div>
+      <div>
+        <h3>Sayfalar</h3>
+        <ul><li><a href="index.html">Ana Sayfa</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="iletisim.html">İletişim</a></li></ul>
+      </div>
+      <div>
+        <h3>Çalışma saatleri</h3>
+        <ul><li>Pazartesi – Cuma 08.00 – 18.30</li><li>Cumartesi 08.00 – 16.00</li><li>Pazar kapalı</li></ul>
+      </div>
+      <div>
+        <h3>Bize ulaşın</h3>
+        <ul><li><a href="tel:+904865550123">0486 555 01 23</a></li><li>Sanayi Sitesi, 2. Cadde No: 12<br>Uludere / Şırnak</li></ul>
+      </div>
+    </div>
+    <div class="kunye">
+      <span>BTW1102 Kullanıcı Deneyimi Tasarımı final projesi · Prof. Dr. Vehbi Türel</span>
+      <span><b>Can Polat Ölmez</b> · 260051051</span>
+      <span>KEKO Ahmet İnşaat Malzemeleri hayali bir şirkettir, fiyatlar örnektir.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
