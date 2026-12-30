@@ -16,6 +16,20 @@
     });
   }
 
+  /* Telefonda üst bar: aşağı inerken gizlenir, yukarı kaydırınca geri gelir */
+  if (ust) {
+    var sonY = Math.max(0, scrollY);
+    addEventListener("scroll", function () {
+      /* iPhone'daki esneme payını sayma */
+      var y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+      if (y > ust.offsetHeight && Math.abs(y - sonY) < 8) return;
+      ust.classList.toggle("ust-gizli", y > sonY && y > ust.offsetHeight && !ust.classList.contains("menu-acik"));
+      ust.classList.toggle("ust-yuzen", y > 4);
+      sonY = y;
+    }, { passive: true });
+    ust.addEventListener("focusin", function () { ust.classList.remove("ust-gizli"); });
+  }
+
   /* Hakkımızda: kamyon yolu görününce yola çıkar */
   var yolculuk = document.querySelector(".yolculuk");
   if (yolculuk) {
@@ -234,7 +248,7 @@
     };
     var paneliGoster = function () {
       var panel = teslimat.querySelector(".teslimat-panel"), ust = panel.getBoundingClientRect().top;
-      if (matchMedia("(max-width: 1080px)").matches && ust < 0) scrollBy({ top: ust - 12, behavior: azHareketHarita ? "auto" : "smooth" });
+      if (matchMedia("(max-width: 1080px)").matches && ust < 0) scrollBy({ top: ust - 12 - (matchMedia("(max-width: 860px)").matches ? document.querySelector(".ust").offsetHeight : 0), behavior: azHareketHarita ? "auto" : "smooth" });
     };
     ["touchstart", "pointerdown", "wheel"].forEach(function (o) { kaydir.addEventListener(o, function () { izle = false; }, { passive: true }); });
     ortala();

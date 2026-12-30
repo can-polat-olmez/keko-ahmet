@@ -133,6 +133,10 @@ p { margin: 0; text-wrap: pretty; }
   .menu { gap: 24px; }
 }
 @media (max-width: 860px) {
+  html { scroll-padding-top: 84px; }
+  .ust { position: sticky; top: 0; transition: transform .28s var(--egri), box-shadow .2s; }
+  .ust-gizli { transform: translateY(-101%); }
+  .ust-yuzen:not(.ust-gizli) { box-shadow: 0 6px 18px rgba(47, 39, 33, .1); }
   .ust-ic { height: 72px; }
   .ust-sag { display: none; }
   .menu-ac { display: inline-flex; }
